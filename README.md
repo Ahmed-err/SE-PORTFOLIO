@@ -56,8 +56,8 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and `CONTACT_EMAIL`
-so the contact form sends email. `npm test` runs the unit tests.
+Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`, `EMAIL_FROM` and
+`CONTACT_EMAIL` so the contact form sends email. `npm test` runs the unit tests.
 
 ## Sarmadax Console
 

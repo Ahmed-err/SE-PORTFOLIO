@@ -51,10 +51,12 @@ export async function POST(request: Request) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       // Resend reports failures (bad key, quota) in `error` instead of throwing.
       const { error } = await resend.emails.send({
-        from: "Portfolio Contact <onboarding@resend.dev>",
+        // A sender on a domain verified in Resend (EMAIL_FROM, e.g. "Portfolio <portfolio@sarmadax.com>").
+        // Resend's test sender only delivers to the Resend account's own address.
+        from: process.env.EMAIL_FROM || "Portfolio Contact <onboarding@resend.dev>",
         to: process.env.CONTACT_EMAIL ?? "ahmedmax0909090909@gmail.com",
         replyTo: email,
-        subject: `New message from ${name}`,
+        subject: `Portfolio: new message from ${name}`,
         text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
       });
       if (error) console.error("Contact form: Resend rejected the send:", error.name, error.message);
